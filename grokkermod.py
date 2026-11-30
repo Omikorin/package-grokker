@@ -57,7 +57,7 @@ class ProblematicImportSearcher(object):
             localfile = os.path.join(self.local_mirror, pkg.filename)
             return open(localfile, "rb")
         else:
-            return urlopen("{}/{}".format(pkg.db.url, pkg.filename))
+            return urlopen(f"{pkg.db.url}/{pkg.filename}")
 
     def __call__(self, pkg):
         try:
@@ -104,7 +104,7 @@ def grok_dependency_tree(repo, package, package_handler):
         makedepend={}
         done={}
         if isinstance(package, str):
-            todo=set((package,))
+            todo={package}
         else:
             todo=set(package)
 
@@ -157,7 +157,7 @@ def exports_for_package(name, fileobj):
 
                         # assume we don't need to worry about ordinal-only exports
                         if hasattr(pe, 'DIRECTORY_ENTRY_EXPORT'):
-                            package_exports[entry.name] = set(exp.name for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols)
+                            package_exports[entry.name] = {exp.name for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols}
                         else:
                             package_exports[entry.name] = set()
                 except pefile.PEFormatError:
