@@ -1,12 +1,12 @@
 import concurrent.futures
 import os
-import pefile
 import tarfile
 import threading
-import zstandard
-
-from contextlib import contextmanager, closing
+from contextlib import closing, contextmanager
 from urllib.request import urlopen
+
+import pefile
+import zstandard
 
 _tls = threading.local()
 

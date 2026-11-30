@@ -3,12 +3,13 @@ import itertools
 import os
 import pprint
 import sys
-
 from contextlib import contextmanager
 from pathlib import Path
 
 import pacdb
+
 import grokkermod
+
 
 @contextmanager
 def gha_group(title):

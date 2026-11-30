@@ -2,8 +2,8 @@ import argparse
 import os
 
 import pacdb
-import grokkermod
 
+import grokkermod
 
 parser = argparse.ArgumentParser(description='Search packages for problematic imports')
 parser.add_argument('-e', '--repo', default='mingw64', help='pacman repo name to search')
