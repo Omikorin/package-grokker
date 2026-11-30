@@ -46,7 +46,7 @@ if options.local_mirror:
     else:
         local_mirror = os.path.join(os.path.abspath(options.local_mirror), 'mingw', options.repo)
 
-    repo = pacdb.Database(options.repo, filename=os.path.join(local_mirror, '{}.files'.format(options.repo)))
+    repo = pacdb.Database(options.repo, filename=os.path.join(local_mirror, f'{options.repo}.files'))
 elif options.repo == 'msys':
     repo = pacdb.msys_db_by_arch('x86_64', 'files')
 else:
@@ -59,13 +59,13 @@ if options.cmd == "compare_urls":
         if url == '@PKG@':
             pkg = repo.get_pkg(options.package)
             if pkg is None:
-                print("WARNING: package does not exist in sync db: {}, skipping".format(options.package), file=sys.stderr)
-                exit(0)
+                print(f"WARNING: package does not exist in sync db: {options.package}, skipping", file=sys.stderr)
+                sys.exit(0)
 
             if local_mirror:
                 options.url[i] = Path(os.path.join(local_mirror, pkg.filename)).as_uri()
             else:
-                options.url[i] = "{}/{}".format(pkg.db.url, pkg.filename)
+                options.url[i] = f"{pkg.db.url}/{pkg.filename}"
 
     problem_dll_symbols = grokkermod.diff_package_exports(*options.url)
 elif options.cmd == "artifact_dir":
@@ -78,7 +78,7 @@ elif options.cmd == "artifact_dir":
         pkgname = f.name.rsplit("-", 3)[0]
         pkg = repo.get_pkg(f.name.rsplit("-", 3)[0])
         if pkg is None:
-            print("WARNING: package does not exist in sync db: {}, skipping".format(pkgname), file=sys.stderr)
+            print(f"WARNING: package does not exist in sync db: {pkgname}, skipping", file=sys.stderr)
             continue
         packages.append(pkgname)
         artifacts[pkgname] = f
@@ -86,7 +86,7 @@ elif options.cmd == "artifact_dir":
         if local_mirror:
             old_url = Path(os.path.join(local_mirror, pkg.filename)).as_uri()
         else:
-            old_url = "{}/{}".format(pkg.db.url, pkg.filename)
+            old_url = f"{pkg.db.url}/{pkg.filename}"
 
         new_url = Path(os.path.abspath(f)).as_uri()
         for dll, exports in grokkermod.diff_package_exports(old_url, new_url).items():
