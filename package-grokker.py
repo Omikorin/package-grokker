@@ -22,14 +22,14 @@ if options.local_mirror:
     else:
         local_mirror = os.path.join(options.local_mirror, 'mingw', options.repo)
 
-    repo = pacdb.Database(options.repo, filename=os.path.join(local_mirror, '{}.files'.format(options.repo)))
+    repo = pacdb.Database(options.repo, filename=os.path.join(local_mirror, f'{options.repo}.files'))
 elif options.repo == 'msys':
     repo = pacdb.msys_db_by_arch('x86_64', 'files')
 else:
     repo = pacdb.mingw_db_by_name(options.repo, 'files')
 
 # TODO: revamp args to allow specifying per-dll symbol list
-bytes_symbols = set(sym.encode('ascii') for sym in options.symbol)
+bytes_symbols = {sym.encode('ascii') for sym in options.symbol}
 package_handler = grokkermod.ProblematicImportSearcher({dll.encode('ascii').lower(): bytes_symbols for dll in options.dll}, local_mirror)
 
 seen = set()
