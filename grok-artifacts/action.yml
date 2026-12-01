@@ -4,7 +4,7 @@ inputs:
   repo:
     description: 'sync database to search for reverse dependencies'
     required: false
-    default: 'mingw64'
+    default: 'ucrt64'
   path:
     description: 'Directory containing updated packages to grok'
     required: true
